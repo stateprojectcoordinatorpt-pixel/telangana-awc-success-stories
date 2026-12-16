@@ -4,38 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Telangana AWC Success Stories Portal | Dept. of WCD, Govt. of Telangana</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            tgEmerald: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            },
-            deepTeal: {
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-              950: '#042f2e',
-            }
+            tgEmerald: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' },
+            deepTeal: { 700: '#0f766e', 800: '#115e59', 900: '#134e4a', 950: '#042f2e' }
           }
         }
       }
@@ -53,12 +34,10 @@
         <span class="hidden sm:inline text-teal-600">|</span>
         <span class="hidden sm:inline text-emerald-300 font-medium">తెలంగాణ ప్రభుత్వం • మహిళా అభివృద్ధి &amp; శిశు సంక్షేమ శాఖ</span>
       </div>
-
-      <!-- Cloud Sync Status Pill & Admin Setup Trigger -->
       <div class="flex items-center gap-2.5">
         <button type="button" id="cloudStatusPill" onclick="openCloudConfigModal()"
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-emerald-500/20 border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/30">
-          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="cloudStatusText">Cloud Sync: Connected</span>
           <i class="fa-solid fa-gear ml-1 text-[11px] opacity-80"></i>
         </button>
@@ -70,7 +49,6 @@
   <header class="bg-white border-b border-slate-200 shadow-xs sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <!-- Emblem & Department Title -->
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-tgEmerald-700 via-tgEmerald-800 to-deepTeal-900 flex items-center justify-center text-white shadow-md shrink-0 border-2 border-amber-400/80">
             <svg class="w-8 h-8 text-amber-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,8 +62,8 @@
               <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-tgEmerald-50 text-tgEmerald-800 border border-tgEmerald-200">
                 Dept. of WCD • Telangana
               </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 text-deepTeal-800 border border-teal-200">
-                Saksham Anganwadi &amp; Poshan 2.0
+              <span id="headerMasterBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-50 text-deepTeal-800 border border-teal-200">
+                33 Districts • 35,781 AWCs Master Active
               </span>
             </div>
             <h1 class="text-lg sm:text-xl lg:text-2xl font-extrabold text-deepTeal-950 tracking-tight leading-snug mt-0.5">
@@ -97,7 +75,6 @@
           </div>
         </div>
 
-        <!-- Navigation Tabs -->
         <nav class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 self-start md:self-center w-full md:w-auto">
           <button type="button" id="tabSubmitBtn" onclick="switchTab('submit')"
             class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-tgEmerald-700 text-white shadow-xs cursor-pointer">
@@ -115,34 +92,30 @@
     </div>
   </header>
 
-  <!-- Toast Container (Replaces alert) -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- ==================== VIEW 1: SUBMIT STORY ==================== -->
+    <!-- VIEW 1: SUBMIT STORY -->
     <section id="viewSubmit" class="space-y-6">
-
-      <!-- Top Hero Banner -->
       <div class="bg-gradient-to-r from-deepTeal-900 via-tgEmerald-800 to-tgEmerald-700 rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5 max-w-3xl">
           <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
             <i class="fa-solid fa-award"></i>
-            <span>Statewide Field Documentation • All 33 Districts</span>
+            <span>Statewide Field Documentation • 33 Districts • 149 Projects • 1,344 Sectors</span>
           </div>
           <h2 class="text-lg sm:text-xl font-bold text-white">
             Document Impact &amp; Best Practices from Your Anganwadi Centre
           </h2>
           <p class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
-            Select your District, ICDS Project, Sector, and Anganwadi Centre from the Master List, explain the success story in brief, and upload supporting field photographs.
+            Select your District, ICDS Project, Sector, and Anganwadi Centre from the Master List, write a brief narrative of the success story, and upload supporting field photographs.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <button type="button" onclick="toggleMasterCsvPanel()"
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
-            <i class="fa-solid fa-file-csv text-amber-300"></i>
-            <span>Import Full AWC Master CSV</span>
+            <i class="fa-solid fa-database text-amber-300"></i>
+            <span id="masterStatusPillBtn">Master List: Loading...</span>
           </button>
         </div>
       </div>
@@ -153,39 +126,32 @@
           <div class="space-y-1">
             <h3 class="text-base font-bold text-amber-950 flex items-center gap-2">
               <i class="fa-solid fa-database text-amber-600"></i>
-              <span>Import Full Telangana AWC Master CSV (35,700+ AWCs)</span>
+              <span>Telangana AWC Master Data Status &amp; Override</span>
             </h3>
             <p class="text-xs sm:text-sm text-amber-900">
-              Active Master: <strong id="masterStatsLabel">33 Districts Loaded</strong>.
-              Upload your CSV file with columns:
-              <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-xs">District, Project, Sector, AWC Name, AWC Code</code>.
+              Active Master: <strong id="masterStatsLabel">Loading awc-master.json...</strong>.
+              You can also import an updated CSV (<code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-xs">DISTRICT, PROJECT, SECTOR, AWC NAME, AWC CODE</code>) locally if needed.
             </p>
           </div>
           <button type="button" onclick="toggleMasterCsvPanel()" class="text-amber-800 hover:text-amber-950 self-end sm:self-start cursor-pointer">
             <i class="fa-solid fa-xmark text-lg"></i>
           </button>
         </div>
-
         <div class="mt-4 flex flex-wrap items-center gap-3">
           <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-xs cursor-pointer transition">
             <i class="fa-solid fa-upload"></i>
-            <span>Select AWC Master .CSV</span>
+            <span>Import Override .CSV</span>
             <input type="file" id="csvMasterInput" accept=".csv,text/csv" class="hidden" onchange="handleMasterCsvUpload(event)" />
           </label>
-          <button type="button" onclick="downloadSampleMasterCsv()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-sm font-semibold transition cursor-pointer">
-            <i class="fa-solid fa-download"></i>
-            <span>Download CSV Template</span>
-          </button>
-          <button type="button" onclick="resetMasterData()"
+          <button type="button" onclick="reloadServerMaster()"
             class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition cursor-pointer">
-            <i class="fa-solid fa-rotate-left"></i>
-            <span>Reset Built-in Master</span>
+            <i class="fa-solid fa-rotate"></i>
+            <span>Reload Official awc-master.json</span>
           </button>
         </div>
       </div>
 
-      <!-- Submission Confirmation Banner (Shown immediately after successful submission) -->
+      <!-- Submission Receipt Banner -->
       <div id="submissionReceiptBanner" class="hidden bg-tgEmerald-50 border-2 border-tgEmerald-600 rounded-2xl p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
@@ -194,9 +160,7 @@
             </div>
             <div>
               <h3 class="text-base font-extrabold text-tgEmerald-900">Success Story Submitted Successfully!</h3>
-              <p class="text-xs sm:text-sm text-tgEmerald-800 mt-0.5" id="receiptMessageText">
-                Your entry has been recorded in the State WCD Master Sheet.
-              </p>
+              <p class="text-xs sm:text-sm text-tgEmerald-800 mt-0.5" id="receiptMessageText">Your entry has been synced to the central Google Sheet.</p>
               <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white border border-tgEmerald-300 font-mono text-xs font-bold text-tgEmerald-900">
                 <span>SUBMISSION ID:</span>
                 <span id="receiptSubmissionId">—</span>
@@ -204,12 +168,10 @@
             </div>
           </div>
           <div class="flex items-center gap-2 self-end sm:self-center">
-            <button type="button" onclick="switchTab('gallery')"
-              class="px-4 py-2 rounded-xl bg-tgEmerald-700 hover:bg-tgEmerald-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <button type="button" onclick="switchTab('gallery')" class="px-4 py-2 rounded-xl bg-tgEmerald-700 hover:bg-tgEmerald-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
               View Submitted Stories
             </button>
-            <button type="button" onclick="document.getElementById('submissionReceiptBanner').classList.add('hidden')"
-              class="px-3 py-2 rounded-xl bg-white border border-tgEmerald-300 text-tgEmerald-900 text-xs font-semibold hover:bg-tgEmerald-100 cursor-pointer">
+            <button type="button" onclick="document.getElementById('submissionReceiptBanner').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-white border border-tgEmerald-300 text-tgEmerald-900 text-xs font-semibold hover:bg-tgEmerald-100 cursor-pointer">
               Dismiss
             </button>
           </div>
@@ -218,46 +180,39 @@
 
       <!-- Main Form -->
       <form id="successStoryForm" onsubmit="handleFormSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6" novalidate>
-
-        <!-- Left Column (7 cols): AWC Master List + Narrative -->
         <div class="lg:col-span-7 space-y-6">
-
-          <!-- Step 1: Selectable AWC Master List -->
+          <!-- Step 1: AWC Master List -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-7 h-7 rounded-lg bg-tgEmerald-700 text-white text-xs font-bold flex items-center justify-center">1</span>
                 <div>
                   <h3 class="text-base font-bold text-deepTeal-950">Select Anganwadi Centre (AWC Master List)</h3>
-                  <p class="text-xs text-slate-500">Quick search or select District, ICDS Project, Sector &amp; AWC</p>
+                  <p class="text-xs text-slate-500">Quick search by 11-digit AWC Code / Name or select cascading dropdowns</p>
                 </div>
               </div>
-              <span class="text-xs font-semibold text-tgEmerald-800 bg-tgEmerald-50 border border-tgEmerald-200 px-2.5 py-1 rounded-full">
-                Required *
-              </span>
+              <span class="text-xs font-semibold text-tgEmerald-800 bg-tgEmerald-50 border border-tgEmerald-200 px-2.5 py-1 rounded-full">Required *</span>
             </div>
 
             <div class="p-5 space-y-4">
-              <!-- Quick Search -->
-              <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <!-- Instant Search Box (Optimized for 35,781 records) -->
+              <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 relative">
                 <label for="quickAwcSearch" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   <i class="fa-solid fa-magnifying-glass text-tgEmerald-700 mr-1"></i>
                   Quick Search by AWC Name or 11-Digit AWC Code
                 </label>
-                <input type="text" id="quickAwcSearch" list="awcQuickDatalist"
-                  placeholder="Type AWC name or 11-digit code (e.g., Ameerpet, 36536010101, Gajwel, Warangal)..."
-                  oninput="handleQuickSearchSelect(this.value)"
+                <input type="text" id="quickAwcSearch" autocomplete="off"
+                  placeholder="Type at least 3 letters or digits (e.g., 36686010819, Pangidipally, Gajwel)..."
+                  oninput="handleQuickSearchInput(this.value)"
                   class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition" />
-                <datalist id="awcQuickDatalist"></datalist>
-                <p class="text-[11px] text-slate-500 mt-1">Selecting a match automatically fills District, Project, Sector, and AWC below.</p>
+                <div id="quickSearchResults" class="hidden mt-1.5 max-h-60 overflow-y-auto rounded-xl border border-slate-300 bg-white shadow-lg divide-y divide-slate-100"></div>
+                <p class="text-[11px] text-slate-500 mt-1">Click any search result to auto-fill District, Project, Sector, and AWC below.</p>
               </div>
 
               <!-- Cascading Dropdowns -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="districtSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    District <span class="text-red-600">*</span>
-                  </label>
+                  <label for="districtSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">District <span class="text-red-600">*</span></label>
                   <select id="districtSelect" required onchange="onDistrictChange()"
                     class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition">
                     <option value="">-- Select District (33) --</option>
@@ -265,9 +220,7 @@
                 </div>
 
                 <div>
-                  <label for="projectSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    ICDS Project <span class="text-red-600">*</span>
-                  </label>
+                  <label for="projectSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">ICDS Project <span class="text-red-600">*</span></label>
                   <select id="projectSelect" required onchange="onProjectChange()" disabled
                     class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition">
                     <option value="">-- Select ICDS Project --</option>
@@ -275,9 +228,7 @@
                 </div>
 
                 <div>
-                  <label for="sectorSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Sector <span class="text-red-600">*</span>
-                  </label>
+                  <label for="sectorSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Sector <span class="text-red-600">*</span></label>
                   <select id="sectorSelect" required onchange="onSectorChange()" disabled
                     class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition">
                     <option value="">-- Select Sector --</option>
@@ -285,9 +236,7 @@
                 </div>
 
                 <div>
-                  <label for="awcSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Anganwadi Centre (AWC) <span class="text-red-600">*</span>
-                  </label>
+                  <label for="awcSelect" class="block text-sm font-semibold text-slate-700 mb-1.5">Anganwadi Centre (AWC) <span class="text-red-600">*</span></label>
                   <select id="awcSelect" required onchange="onAwcChange()" disabled
                     class="w-full rounded-xl border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition">
                     <option value="">-- Select AWC Name &amp; Code --</option>
@@ -304,14 +253,12 @@
                     <p class="text-xs text-tgEmerald-700" id="selectedAwcMeta">District • Project • Sector</p>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-tgEmerald-300 font-mono text-xs font-bold text-tgEmerald-900" id="selectedAwcCodeBadge">
-                  CODE: —
-                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-tgEmerald-300 font-mono text-xs font-bold text-tgEmerald-900" id="selectedAwcCodeBadge">CODE: —</span>
               </div>
             </div>
           </div>
 
-          <!-- Step 2: Success Story Narrative ("Explain in Brief") -->
+          <!-- Step 2: Narrative -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg bg-tgEmerald-700 text-white text-xs font-bold flex items-center justify-center">2</span>
@@ -322,11 +269,8 @@
             </div>
 
             <div class="p-5 space-y-4">
-              <!-- Theme Category -->
               <div>
-                <label for="storyTheme" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Theme Category <span class="text-red-600">*</span>
-                </label>
+                <label for="storyTheme" class="block text-sm font-semibold text-slate-700 mb-1.5">Theme Category <span class="text-red-600">*</span></label>
                 <select id="storyTheme" required
                   class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition">
                   <option value="">-- Select Theme Category --</option>
@@ -339,34 +283,25 @@
                 </select>
               </div>
 
-              <!-- Story Title -->
               <div>
-                <label for="storyTitle" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Success Story Title / Headline <span class="text-red-600">*</span>
-                </label>
+                <label for="storyTitle" class="block text-sm font-semibold text-slate-700 mb-1.5">Success Story Title / Headline <span class="text-red-600">*</span></label>
                 <input type="text" id="storyTitle" required maxlength="150"
                   placeholder="e.g., SAM Child Recovered to Normal Grade Within 90 Days Through Balamrutham & Home Counseling"
                   class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition" />
               </div>
 
-              <!-- Explain in Brief Textarea -->
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <label for="explainInBrief" class="block text-sm font-bold text-deepTeal-950">
-                    Explain in Brief <span class="text-red-600">*</span>
-                  </label>
+                  <label for="explainInBrief" class="block text-sm font-bold text-deepTeal-950">Explain in Brief <span class="text-red-600">*</span></label>
                   <span id="wordCharCounter" class="text-xs font-medium text-slate-500">0 words • 0 / 2500 chars</span>
                 </div>
-
                 <div class="mb-2 px-3 py-2 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-deepTeal-900 flex flex-wrap items-center gap-x-4 gap-y-1">
                   <span class="font-bold"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>Key details to cover:</span>
                   <span>1. Challenge Identified</span>
                   <span>2. Steps Taken at AWC</span>
                   <span>3. Measurable Impact</span>
                 </div>
-
-                <textarea id="explainInBrief" rows="6" required maxlength="2500"
-                  oninput="updateBriefCounter()"
+                <textarea id="explainInBrief" rows="6" required maxlength="2500" oninput="updateBriefCounter()"
                   placeholder="Explain the success story in brief... Include the initial situation, interventions carried out by the Anganwadi Teacher/Helper/Supervisor, community or Gram Panchayat support, and measurable positive outcomes."
                   class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-800 placeholder-slate-400 leading-relaxed focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition"></textarea>
               </div>
@@ -374,9 +309,8 @@
           </div>
         </div>
 
-        <!-- Right Column (5 cols): Upload Image + Reporter Details + Submit -->
+        <!-- Right Column -->
         <div class="lg:col-span-5 space-y-6">
-
           <!-- Step 3: Upload Image -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
@@ -387,23 +321,17 @@
                   <p class="text-xs text-slate-500">Up to 4 photos (JPG, PNG, WEBP)</p>
                 </div>
               </div>
-              <span id="photoCountLabel" class="text-xs font-bold text-slate-700 bg-slate-200/80 px-2.5 py-1 rounded-full">
-                0 / 4 Photos
-              </span>
+              <span id="photoCountLabel" class="text-xs font-bold text-slate-700 bg-slate-200/80 px-2.5 py-1 rounded-full">0 / 4 Photos</span>
             </div>
 
             <div class="p-5 space-y-4">
-              <div id="imageDropzone"
-                ondragover="handleDragOver(event)"
-                ondragleave="handleDragLeave(event)"
-                ondrop="handleImageDrop(event)"
+              <div id="imageDropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleImageDrop(event)"
                 class="border-2 border-dashed border-tgEmerald-600/50 hover:border-tgEmerald-600 bg-tgEmerald-50/40 hover:bg-tgEmerald-50/80 rounded-2xl p-6 text-center transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-tgEmerald-100 text-tgEmerald-700 mx-auto flex items-center justify-center text-xl mb-3">
                   <i class="fa-solid fa-camera"></i>
                 </div>
                 <p class="text-sm font-bold text-slate-800">Upload Success Story Photographs</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4">Drag &amp; drop photos here, or click the button below to select from gallery or camera</p>
-
+                <p class="text-xs text-slate-500 mt-1 mb-4">Drag &amp; drop photos here, or click below to select from gallery or camera</p>
                 <label for="imageUploadInput"
                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-tgEmerald-700 hover:bg-tgEmerald-800 active:scale-[0.99] text-white text-sm font-semibold shadow-xs cursor-pointer transition">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -412,13 +340,11 @@
                 <input type="file" id="imageUploadInput" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden" onchange="handleImageFiles(event.target.files)" />
                 <p class="text-[11px] text-slate-400 mt-2.5">Auto-compressed (max 1024px, JPEG) for fast mobile upload</p>
               </div>
-
-              <!-- Thumbnail Previews -->
               <div id="imagePreviewGrid" class="grid grid-cols-2 gap-3 empty:hidden"></div>
             </div>
           </div>
 
-          <!-- Step 4: Reporter Details & Submit -->
+          <!-- Step 4: Reporter Details -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg bg-tgEmerald-700 text-white text-xs font-bold flex items-center justify-center">4</span>
@@ -430,18 +356,14 @@
 
             <div class="p-5 space-y-4">
               <div>
-                <label for="reporterName" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Reporter Name <span class="text-red-600">*</span>
-                </label>
+                <label for="reporterName" class="block text-sm font-semibold text-slate-700 mb-1.5">Reporter Name <span class="text-red-600">*</span></label>
                 <input type="text" id="reporterName" required placeholder="e.g., Smt. K. Lakshmi Devi"
                   class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="reporterDesignation" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Designation <span class="text-red-600">*</span>
-                  </label>
+                  <label for="reporterDesignation" class="block text-sm font-semibold text-slate-700 mb-1.5">Designation <span class="text-red-600">*</span></label>
                   <select id="reporterDesignation" required
                     class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition">
                     <option value="AWW">AWW (Anganwadi Teacher)</option>
@@ -452,16 +374,12 @@
                 </div>
 
                 <div>
-                  <label for="reporterPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    Mobile Number <span class="text-red-600">*</span>
-                  </label>
-                  <input type="tel" id="reporterPhone" required maxlength="10" pattern="[0-9]{10}"
-                    placeholder="10-digit mobile no."
+                  <label for="reporterPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile Number <span class="text-red-600">*</span></label>
+                  <input type="tel" id="reporterPhone" required maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile no."
                     class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none transition" />
                 </div>
               </div>
 
-              <!-- Submit Button with Loading State -->
               <div class="pt-2 flex flex-col sm:flex-row gap-3">
                 <button type="submit" id="submitBtn"
                   class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-tgEmerald-700 to-deepTeal-800 hover:from-tgEmerald-800 hover:to-deepTeal-900 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition-all cursor-pointer">
@@ -475,28 +393,19 @@
               </div>
             </div>
           </div>
-
         </div>
       </form>
     </section>
 
-    <!-- ==================== VIEW 2: SUBMITTED STORIES ==================== -->
+    <!-- VIEW 2: SUBMITTED STORIES -->
     <section id="viewGallery" class="hidden space-y-6">
-
-      <!-- Header & Action Buttons -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-lg sm:text-xl font-extrabold text-deepTeal-950">
-              Submitted AWC Success Stories
-            </h2>
-            <span id="dataSourceBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
-              Local Device Records
-            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-deepTeal-950">Submitted AWC Success Stories</h2>
+            <span id="dataSourceBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">Local Device Records</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Filter stories by district or theme, fetch live statewide rows from Google Sheets, or export consolidated CSV reports.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Filter stories by district or theme, fetch live statewide rows from Google Sheets, or export consolidated CSV reports.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -519,7 +428,7 @@
           <label for="filterDistrict" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Filter by District</label>
           <select id="filterDistrict" onchange="renderStoriesGallery()"
             class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 outline-none focus:border-tgEmerald-600">
-            <option value="">All Telangana Districts</option>
+            <option value="">All Telangana Districts (33)</option>
           </select>
         </div>
         <div>
@@ -536,648 +445,472 @@
           </select>
         </div>
         <div>
-          <label for="filterSearch" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Search Keyword / AWC Code</label>
-          <input type="text" id="filterSearch" oninput="renderStoriesGallery()" placeholder="Search title, AWC name, or code..."
+          <label for="filterKeyword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Search AWC / Keyword</label>
+          <input type="text" id="filterKeyword" oninput="renderStoriesGallery()" placeholder="Search AWC name, code, title..."
             class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none focus:border-tgEmerald-600" />
         </div>
       </div>
 
-      <!-- Stories Grid -->
-      <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyGalleryState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-2xl mb-3">
+          <i class="fa-regular fa-folder-open"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-800">No Success Stories Found</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Submit a new story or click "Fetch Cloud Sheet Rows" to load statewide submissions.</p>
+      </div>
     </section>
 
   </main>
 
-  <!-- ==================== OFFICIAL FOOTER ==================== -->
-  <footer class="bg-deepTeal-950 text-slate-300 border-t-4 border-tgEmerald-600 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-        <div class="space-y-1">
-          <p class="text-sm font-bold text-white">
-            Department of Women Development &amp; Child Welfare, Government of Telangana
-          </p>
-          <p class="text-xs text-slate-400">
-            Integrated Child Development Services (ICDS) • Saksham Anganwadi &amp; Poshan 2.0
-          </p>
-        </div>
-
-        <div class="flex items-center gap-3 bg-white/5 border border-white/15 px-4 py-2.5 rounded-xl">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-deepTeal-950 font-extrabold text-xs flex items-center justify-center shrink-0">
-            GoI
-          </div>
-          <div class="text-left">
-            <p class="text-xs sm:text-sm font-bold text-white tracking-wide">
-              Designed and maintained by NeGD-GoI
-            </p>
-            <p class="text-[11px] text-slate-400">
-              National e-Governance Division, Ministry of Electronics &amp; IT, Govt. of India
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== MODAL 1: CLOUD SYNC SETUP & URL CONFIG ==================== -->
-  <div id="cloudConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
-      <div class="bg-deepTeal-900 text-white px-6 py-4 flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
-          <i class="fa-solid fa-cloud text-amber-300"></i>
-          <span>Central Google Sheets + Drive Cloud Sync Configuration</span>
+  <!-- Cloud Sync Modal -->
+  <div id="cloudConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden">
+      <div class="bg-deepTeal-950 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="text-base font-bold flex items-center gap-2">
+          <i class="fa-solid fa-cloud text-emerald-400"></i>
+          <span>Google Sheets Cloud Sync Configuration</span>
         </h3>
-        <button type="button" onclick="closeCloudConfigModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
+        <button type="button" onclick="closeCloudConfigModal()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
-
-      <div class="p-6 space-y-5 text-sm text-slate-700 max-h-[82vh] overflow-y-auto">
-        <div class="bg-tgEmerald-50 border border-tgEmerald-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
-          <p class="font-bold text-tgEmerald-950">Statewide Cloud Endpoint Active:</p>
-          <p class="text-tgEmerald-900">
-            This portal is pre-configured with your deployed Google Apps Script Web App endpoint so submissions from all 33 districts automatically save into your Google Sheet and Google Drive folder (<code class="bg-white px-1.5 py-0.5 rounded border font-mono text-xs">AWC_Success_Stories_Photos</code>).
-          </p>
-        </div>
-
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          All submissions and field photographs automatically sync to your connected Google Apps Script Web App endpoint.
+        </p>
         <div>
-          <label for="webAppUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-            Active Google Apps Script Web App URL
-          </label>
+          <label for="webAppUrlInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Google Apps Script Web App URL (/exec)</label>
           <input type="url" id="webAppUrlInput"
-            placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:border-tgEmerald-600 focus:ring-2 focus:ring-tgEmerald-600/20 outline-none" />
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:border-tgEmerald-600 outline-none" />
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="saveWebAppUrlFromModal()"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tgEmerald-700 hover:bg-tgEmerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
-              <i class="fa-solid fa-check"></i>
-              <span>Save URL Override</span>
-            </button>
-            <button type="button" onclick="testCloudConnection()"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-deepTeal-800 hover:bg-deepTeal-900 text-white text-xs sm:text-sm font-semibold cursor-pointer">
-              <i class="fa-solid fa-plug-circle-check"></i>
-              <span>Test Connection</span>
-            </button>
-          </div>
-          <button type="button" onclick="clearSavedWebAppUrl()"
-            class="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-semibold cursor-pointer">
-            Reset to Hardcoded URL
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="resetDefaultWebAppUrl()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+            Reset Official URL
+          </button>
+          <button type="button" onclick="saveCloudConfig()" class="px-4 py-2 rounded-xl bg-tgEmerald-700 hover:bg-tgEmerald-800 text-white text-xs font-bold cursor-pointer">
+            Save &amp; Connect
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: STORY DETAIL VIEWER ==================== -->
-  <div id="storyDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
-      <div class="bg-deepTeal-900 text-white px-6 py-4 flex items-center justify-between">
-        <div>
-          <span id="modalThemeBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-deepTeal-950 mb-1">Theme</span>
-          <h3 id="modalStoryTitle" class="text-lg font-bold leading-snug">Story Title</h3>
-        </div>
-        <button type="button" onclick="closeStoryModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- Footer -->
+  <footer class="bg-deepTeal-950 text-slate-300 border-t border-deepTeal-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-bold text-white">Department of Women Development &amp; Child Welfare, Government of Telangana</p>
+        <p class="text-slate-400 mt-0.5">Saksham Anganwadi &amp; Poshan 2.0 • Statewide AWC Success Stories Repository</p>
       </div>
-      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
-          <div><span class="text-slate-500 font-semibold">AWC Name &amp; Code:</span> <strong id="modalAwcInfo" class="text-slate-900 block mt-0.5"></strong></div>
-          <div><span class="text-slate-500 font-semibold">District / Project / Sector:</span> <strong id="modalLocationInfo" class="text-slate-900 block mt-0.5"></strong></div>
-          <div><span class="text-slate-500 font-semibold">Reported By:</span> <strong id="modalReporterInfo" class="text-slate-900 block mt-0.5"></strong></div>
-          <div><span class="text-slate-500 font-semibold">Submission ID &amp; Timestamp:</span> <strong id="modalIdInfo" class="text-slate-900 block mt-0.5"></strong></div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Explain in Brief (Narrative)</h4>
-          <p id="modalStoryBody" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-white border border-slate-200 rounded-xl p-4"></p>
-        </div>
-
-        <div id="modalPhotosSection" class="hidden">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Attached Photographs</h4>
-          <div id="modalPhotosGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-        </div>
+      <div class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-emerald-300 font-semibold">
+        Designed and maintained by NeGD-GoI
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // =========================================================================
-    // HARDCODED GOOGLE APPS SCRIPT WEB APP ENDPOINT (STATEWIDE CLOUD SYNC)
-    // =========================================================================
     const DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwJ81FbmZNaafKK4uoLg4jo5u0oGfyzwKsy2QZNHXJFiGPF_zzqZSJuxTzMubKYn5nFBQ/exec";
+    const STORAGE_KEY_URL = "tg_awc_webapp_url_v1";
+    const STORAGE_KEY_STORIES = "tg_awc_stories_local_v1";
 
-    // Complete 33-District Telangana AWC Master List (Representative Centres Across All Districts)
-    const DEFAULT_TELANGANA_AWC_MASTER = [
-      { district: "Adilabad", project: "Adilabad Urban", sector: "Bhuktapur", awcName: "Bhuktapur-01", awcCode: "36547010101" },
-      { district: "Adilabad", project: "Utnoor", sector: "Utnoor", awcName: "Utnoor-02 (Tribal)", awcCode: "36547020102" },
-      { district: "Bhadradri Kothagudem", project: "Kothagudem", sector: "Palvoncha", awcName: "Palvoncha-01", awcCode: "36548010101" },
-      { district: "Bhadradri Kothagudem", project: "Bhadrachalam", sector: "Bhadrachalam", awcName: "Bhadrachalam-01", awcCode: "36548020101" },
-      { district: "Hanumakonda", project: "Hanumakonda Urban", sector: "Kazipet", awcName: "Kazipet-01 (Diesel Colony)", awcCode: "36540010101" },
-      { district: "Hanumakonda", project: "Parkal", sector: "Parkal", awcName: "Parkal-02", awcCode: "36540020102" },
-      { district: "Hyderabad", project: "Hyderabad Urban-I", sector: "Ameerpet", awcName: "Ameerpet-01 (Balkampet)", awcCode: "36536010101" },
-      { district: "Hyderabad", project: "Hyderabad Urban-I", sector: "Ameerpet", awcName: "Ameerpet-02 (SR Nagar)", awcCode: "36536010102" },
-      { district: "Hyderabad", project: "Hyderabad Urban-I", sector: "Khairatabad", awcName: "Khairatabad-01 (Chintal Basti)", awcCode: "36536010201" },
-      { district: "Hyderabad", project: "Hyderabad Urban-II", sector: "Charminar", awcName: "Charminar-01 (Shalibanda)", awcCode: "36536020101" },
-      { district: "Hyderabad", project: "Hyderabad Urban-III", sector: "Secunderabad", awcName: "Secunderabad-01 (Mettuguda)", awcCode: "36536030101" },
-      { district: "Jagtial", project: "Jagtial", sector: "Jagtial", awcName: "Jagtial-01", awcCode: "36549010101" },
-      { district: "Jagtial", project: "Korutla", sector: "Korutla", awcName: "Korutla-01", awcCode: "36549020101" },
-      { district: "Jangaon", project: "Jangaon", sector: "Jangaon", awcName: "Jangaon-01", awcCode: "36550010101" },
-      { district: "Jayashankar Bhupalpally", project: "Bhupalpally", sector: "Bhupalpally", awcName: "Bhupalpally-01", awcCode: "36551010101" },
-      { district: "Jogulamba Gadwal", project: "Gadwal", sector: "Gadwal", awcName: "Gadwal-01", awcCode: "36552010101" },
-      { district: "Kamareddy", project: "Kamareddy", sector: "Kamareddy", awcName: "Kamareddy-01", awcCode: "36553010101" },
-      { district: "Kamareddy", project: "Banswada", sector: "Banswada", awcName: "Banswada-01", awcCode: "36553020101" },
-      { district: "Karimnagar", project: "Karimnagar Urban", sector: "Kothirampur", awcName: "Kothirampur-01", awcCode: "36542010101" },
-      { district: "Karimnagar", project: "Huzurabad", sector: "Huzurabad", awcName: "Huzurabad-02", awcCode: "36542020102" },
-      { district: "Khammam", project: "Khammam Urban", sector: "Khanapuram", awcName: "Khanapuram Haveli-01", awcCode: "36544010101" },
-      { district: "Khammam", project: "Wyra", sector: "Wyra", awcName: "Wyra-02", awcCode: "36544020102" },
-      { district: "Kumuram Bheem Asifabad", project: "Asifabad", sector: "Asifabad", awcName: "Asifabad-01", awcCode: "36554010101" },
-      { district: "Kumuram Bheem Asifabad", project: "Kagaznagar", sector: "Kagaznagar", awcName: "Kagaznagar-01", awcCode: "36554020101" },
-      { district: "Mahabubabad", project: "Mahabubabad", sector: "Mahabubabad", awcName: "Mahabubabad-01", awcCode: "36555010101" },
-      { district: "Mahabubnagar", project: "Mahabubnagar Urban", sector: "Mettugadda", awcName: "Mettugadda-01", awcCode: "36546010101" },
-      { district: "Mahabubnagar", project: "Jadcherla", sector: "Jadcherla", awcName: "Badepally-02", awcCode: "36546020102" },
-      { district: "Mancherial", project: "Mancherial", sector: "Mancherial", awcName: "Mancherial-01", awcCode: "36556010101" },
-      { district: "Mancherial", project: "Bellampalli", sector: "Bellampalli", awcName: "Bellampalli-01", awcCode: "36556020101" },
-      { district: "Medak", project: "Medak", sector: "Medak", awcName: "Medak-01", awcCode: "36557010101" },
-      { district: "Medak", project: "Narsapur", sector: "Narsapur", awcName: "Narsapur-01", awcCode: "36557020101" },
-      { district: "Medchal-Malkajgiri", project: "Quthbullapur", sector: "Jeedimetla", awcName: "Jeedimetla-01", awcCode: "36538010101" },
-      { district: "Medchal-Malkajgiri", project: "Uppal", sector: "Boduppal", awcName: "Boduppal-02", awcCode: "36538020102" },
-      { district: "Mulugu", project: "Mulugu", sector: "Eturnagaram", awcName: "Eturnagaram-01", awcCode: "36558010101" },
-      { district: "Nagarkurnool", project: "Nagarkurnool", sector: "Achampet", awcName: "Achampet-01", awcCode: "36559010101" },
-      { district: "Nagarkurnool", project: "Kalwakurthy", sector: "Kalwakurthy", awcName: "Kalwakurthy-01", awcCode: "36559020101" },
-      { district: "Nalgonda", project: "Nalgonda", sector: "Panagal", awcName: "Panagal-01", awcCode: "36545010101" },
-      { district: "Nalgonda", project: "Miryalaguda", sector: "Miryalaguda", awcName: "Miryalaguda-03", awcCode: "36545020103" },
-      { district: "Narayanpet", project: "Narayanpet", sector: "Narayanpet", awcName: "Narayanpet-01", awcCode: "36560010101" },
-      { district: "Nirmal", project: "Nirmal", sector: "Nirmal", awcName: "Nirmal-01", awcCode: "36561010101" },
-      { district: "Nirmal", project: "Bhainsa", sector: "Bhainsa", awcName: "Bhainsa-01", awcCode: "36561020101" },
-      { district: "Nizamabad", project: "Nizamabad Urban", sector: "Vinayak Nagar", awcName: "Vinayak Nagar-01", awcCode: "36543010101" },
-      { district: "Nizamabad", project: "Bodhan", sector: "Bodhan", awcName: "Bodhan-02", awcCode: "36543020102" },
-      { district: "Peddapalli", project: "Peddapalli", sector: "Ramagundam", awcName: "Ramagundam-01", awcCode: "36562010101" },
-      { district: "Rajanna Sircilla", project: "Sircilla", sector: "Sircilla", awcName: "Sircilla-01", awcCode: "36563010101" },
-      { district: "Rangareddy", project: "Rajendranagar", sector: "Attapur", awcName: "Attapur-01", awcCode: "36537010101" },
-      { district: "Rangareddy", project: "Ibrahimpatnam", sector: "Ibrahimpatnam", awcName: "Sheriguda-01", awcCode: "36537020101" },
-      { district: "Sangareddy", project: "Sangareddy", sector: "Pothireddypally", awcName: "Pothireddypally-01", awcCode: "36539010101" },
-      { district: "Sangareddy", project: "Patancheru", sector: "Isnapur", awcName: "Isnapur-02", awcCode: "36539020102" },
-      { district: "Siddipet", project: "Siddipet", sector: "Gajwel", awcName: "Gajwel-01", awcCode: "36564010101" },
-      { district: "Siddipet", project: "Husnabad", sector: "Husnabad", awcName: "Husnabad-01", awcCode: "36564020101" },
-      { district: "Suryapet", project: "Suryapet", sector: "Kodad", awcName: "Kodad-01", awcCode: "36565010101" },
-      { district: "Vikarabad", project: "Vikarabad", sector: "Tandur", awcName: "Tandur-01", awcCode: "36566010101" },
-      { district: "Wanaparthy", project: "Wanaparthy", sector: "Wanaparthy", awcName: "Wanaparthy-01", awcCode: "36567010101" },
-      { district: "Warangal", project: "Warangal Urban", sector: "Fort Warangal", awcName: "Kareemabad-01", awcCode: "36541010101" },
-      { district: "Warangal", project: "Narsampet", sector: "Narsampet", awcName: "Narsampet-01", awcCode: "36541020101" },
-      { district: "Yadadri Bhuvanagiri", project: "Bhongir", sector: "Bhongir", awcName: "Bhongir-01", awcCode: "36568010101" }
-    ];
+    // Hierarchical Master Data: { District: { Project: { Sector: [ [awcName, awcCode], ... ] } } }
+    let masterTree = {};
+    let flatAwcIndex = []; // [ { d, p, s, n, c, searchStr } ]
+    let uploadedPhotos = [];
+    let currentStories = [];
+    let isCloudView = false;
 
-    // Application State
-    let awcMasterList = [];
-    let displayedStories = [];
-    let isShowingCloudRows = false;
-    let uploadedImages = []; // Array of { name, base64, mimeType }
-
-    // ==================== INITIALIZATION ====================
-    document.addEventListener("DOMContentLoaded", () => {
-      updateCloudStatusUI();
-      loadMasterData();
-      loadLocalStories();
-      populateDistrictDropdown();
-      populateQuickSearchDatalist();
-      populateFilterDistrictDropdown();
-      renderStoriesGallery();
-    });
-
-    // Returns the active Google Apps Script URL (browser override or hardcoded DEFAULT_WEB_APP_URL)
-    function getActiveWebAppUrl() {
-      const override = localStorage.getItem("tg_wcd_webapp_url_override");
-      if (override && override.startsWith("https://script.google.com/")) {
-        return override.trim();
-      }
-      if (DEFAULT_WEB_APP_URL && DEFAULT_WEB_APP_URL.startsWith("https://script.google.com/")) {
-        return DEFAULT_WEB_APP_URL.trim();
-      }
-      return "";
+    function getWebAppUrl() {
+      const saved = localStorage.getItem(STORAGE_KEY_URL);
+      return (saved && saved.startsWith("https://script.google.com/")) ? saved : DEFAULT_WEB_APP_URL;
     }
 
     function updateCloudStatusUI() {
-      const url = getActiveWebAppUrl();
+      const url = getWebAppUrl();
       const pill = document.getElementById("cloudStatusPill");
       const dot = document.getElementById("cloudStatusDot");
-      const text = document.getElementById("cloudStatusText");
-
-      if (url) {
+      const txt = document.getElementById("cloudStatusText");
+      if (url && url.startsWith("https://script.google.com/")) {
         pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-emerald-500/20 border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/30";
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-        text.textContent = "Cloud Sync: Connected";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        txt.textContent = "Cloud Sync: Connected";
       } else {
         pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-amber-500/15 border-amber-400/40 text-amber-200 hover:bg-amber-500/25";
         dot.className = "w-2 h-2 rounded-full bg-amber-400";
-        text.textContent = "Local Mode (Configure Sheet URL)";
+        txt.textContent = "Local Mode (Configure Sheet URL)";
       }
     }
 
-    // ==================== CLOUD CONFIG MODAL ====================
-    function openCloudConfigModal() {
-      document.getElementById("webAppUrlInput").value = getActiveWebAppUrl();
-      document.getElementById("cloudConfigModal").classList.remove("hidden");
-    }
-
-    function closeCloudConfigModal() {
-      document.getElementById("cloudConfigModal").classList.add("hidden");
-    }
-
-    function saveWebAppUrlFromModal() {
-      const val = document.getElementById("webAppUrlInput").value.trim();
-      if (!val.startsWith("https://script.google.com/")) {
-        showToast("Please enter a valid Google Apps Script URL starting with https://script.google.com/", "error");
-        return;
-      }
-      localStorage.setItem("tg_wcd_webapp_url_override", val);
-      updateCloudStatusUI();
-      closeCloudConfigModal();
-      showToast("Google Sheet Cloud Sync URL updated!", "success");
-    }
-
-    function clearSavedWebAppUrl() {
-      localStorage.removeItem("tg_wcd_webapp_url_override");
-      document.getElementById("webAppUrlInput").value = getActiveWebAppUrl();
-      updateCloudStatusUI();
-      showToast("Reset to hardcoded DEFAULT_WEB_APP_URL.", "info");
-    }
-
-    async function testCloudConnection() {
-      const val = document.getElementById("webAppUrlInput").value.trim();
-      if (!val.startsWith("https://script.google.com/")) {
-        showToast("Enter a valid https://script.google.com/.../exec URL first.", "error");
-        return;
-      }
+    async function loadOfficialMasterJson() {
+      const pillBtn = document.getElementById("masterStatusPillBtn");
+      const statsLabel = document.getElementById("masterStatsLabel");
+      const headerBadge = document.getElementById("headerMasterBadge");
       try {
-        showToast("Testing connection to Google Apps Script...", "info");
-        const res = await fetch(val);
-        const json = await res.json();
-        if (json && json.status === "success") {
-          const list = Array.isArray(json.stories) ? json.stories : (Array.isArray(json.rows) ? json.rows : []);
-          showToast(`Connection successful! Sheet currently has ${list.length} row(s).`, "success");
-        } else {
-          showToast("Connected, but received unexpected response. Check Code.gs deployment.", "error");
-        }
+        pillBtn.textContent = "Loading 35,781 AWCs...";
+        const res = await fetch("./awc-master.json?v=" + Date.now());
+        if (!res.ok) throw new Error("awc-master.json not found in repo");
+        masterTree = await res.json();
+        rebuildFlatIndex();
+        const dCount = Object.keys(masterTree).length;
+        const aCount = flatAwcIndex.length.toLocaleString("en-IN");
+        pillBtn.textContent = `${dCount} Districts • ${aCount} AWCs`;
+        statsLabel.textContent = `${dCount} Districts, ${aCount} Anganwadi Centres loaded from awc-master.json`;
+        headerBadge.textContent = `${dCount} Districts • ${aCount} AWCs Master Active`;
+        populateDistrictDropdowns();
       } catch (err) {
-        showToast("Could not reach Web App URL. Ensure deployment access is set to 'Anyone'.", "error");
+        console.warn("Could not load ./awc-master.json:", err);
+        pillBtn.textContent = "Upload Master CSV";
+        statsLabel.textContent = "awc-master.json not detected yet — upload awc-master.json to your GitHub repo or import CSV here.";
+        headerBadge.textContent = "33 Districts Master Ready";
+        populateFallbackDistricts();
       }
     }
 
-    // ==================== MASTER AWC DATA & CASCADING DROPDOWNS ====================
-    function loadMasterData() {
-      try {
-        const savedMaster = localStorage.getItem("tg_wcd_awc_master_v2");
-        if (savedMaster) {
-          const parsed = JSON.parse(savedMaster);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            awcMasterList = parsed;
-            updateMasterStatsUI(true);
-            return;
+    function rebuildFlatIndex() {
+      flatAwcIndex = [];
+      for (const d of Object.keys(masterTree)) {
+        const projects = masterTree[d];
+        for (const p of Object.keys(projects)) {
+          const sectors = projects[p];
+          for (const s of Object.keys(sectors)) {
+            const awcs = sectors[s];
+            for (const item of awcs) {
+              const n = item[0];
+              const c = item[1];
+              flatAwcIndex.push({
+                d, p, s, n, c,
+                searchStr: (n + " " + c + " " + s + " " + p + " " + d).toLowerCase()
+              });
+            }
           }
         }
-      } catch (e) {}
-      awcMasterList = [...DEFAULT_TELANGANA_AWC_MASTER];
-      updateMasterStatsUI(false);
-    }
-
-    function updateMasterStatsUI(isCustom) {
-      const distCount = new Set(awcMasterList.map(i => i.district)).size;
-      const lbl = document.getElementById("masterStatsLabel");
-      if (lbl) {
-        lbl.textContent = `${distCount} Districts • ${awcMasterList.length} AWCs Loaded ${isCustom ? "(Custom CSV)" : "(Built-in 33-District Master)"}`;
       }
     }
 
-    function populateDistrictDropdown() {
-      const sel = document.getElementById("districtSelect");
-      const districts = [...new Set(awcMasterList.map(i => i.district))].sort();
-      sel.innerHTML = `<option value="">-- Select District (${districts.length}) --</option>`;
+    function populateFallbackDistricts() {
+      const dists = [
+        "Adilabad","Bhadradri Kothagudem","Hanumakonda","Hyderabad","Jagitial","Jangaon",
+        "Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam",
+        "Kumuram Bheem Asifabad","Mahabubabad","Mahabubnagar","Mancherial","Medak",
+        "Medchal Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal",
+        "Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet",
+        "Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"
+      ];
+      dists.forEach(d => { if (!masterTree[d]) masterTree[d] = {}; });
+      populateDistrictDropdowns();
+    }
+
+    function populateDistrictDropdowns() {
+      const distSelect = document.getElementById("districtSelect");
+      const filterDist = document.getElementById("filterDistrict");
+      const districts = Object.keys(masterTree).sort();
+
+      distSelect.innerHTML = `<option value="">-- Select District (${districts.length}) --</option>`;
+      filterDist.innerHTML = `<option value="">All Telangana Districts (${districts.length})</option>`;
+
       districts.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = d;
-        sel.appendChild(opt);
+        distSelect.add(new Option(d, d));
+        filterDist.add(new Option(d, d));
       });
     }
 
     function onDistrictChange() {
-      const dist = document.getElementById("districtSelect").value;
-      const projSel = document.getElementById("projectSelect");
-      const secSel = document.getElementById("sectorSelect");
-      const awcSel = document.getElementById("awcSelect");
+      const d = document.getElementById("districtSelect").value;
+      const pSel = document.getElementById("projectSelect");
+      const sSel = document.getElementById("sectorSelect");
+      const aSel = document.getElementById("awcSelect");
+      document.getElementById("selectedAwcBanner").classList.add("hidden");
 
-      projSel.innerHTML = `<option value="">-- Select ICDS Project --</option>`;
-      secSel.innerHTML = `<option value="">-- Select Sector --</option>`;
-      awcSel.innerHTML = `<option value="">-- Select AWC Name & Code --</option>`;
-      secSel.disabled = true;
-      awcSel.disabled = true;
-      hideSelectedAwcBanner();
+      pSel.innerHTML = '<option value="">-- Select ICDS Project --</option>';
+      sSel.innerHTML = '<option value="">-- Select Sector --</option>';
+      aSel.innerHTML = '<option value="">-- Select AWC Name & Code --</option>';
+      sSel.disabled = true;
+      aSel.disabled = true;
 
-      if (!dist) {
-        projSel.disabled = true;
+      if (!d || !masterTree[d]) {
+        pSel.disabled = true;
         return;
       }
-
-      const projects = [...new Set(awcMasterList.filter(i => i.district === dist).map(i => i.project))].sort();
-      projects.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = p;
-        opt.textContent = p;
-        projSel.appendChild(opt);
-      });
-      projSel.disabled = false;
+      const projects = Object.keys(masterTree[d]).sort();
+      projects.forEach(p => pSel.add(new Option(p, p)));
+      pSel.disabled = projects.length === 0;
     }
 
     function onProjectChange() {
-      const dist = document.getElementById("districtSelect").value;
-      const proj = document.getElementById("projectSelect").value;
-      const secSel = document.getElementById("sectorSelect");
-      const awcSel = document.getElementById("awcSelect");
+      const d = document.getElementById("districtSelect").value;
+      const p = document.getElementById("projectSelect").value;
+      const sSel = document.getElementById("sectorSelect");
+      const aSel = document.getElementById("awcSelect");
+      document.getElementById("selectedAwcBanner").classList.add("hidden");
 
-      secSel.innerHTML = `<option value="">-- Select Sector --</option>`;
-      awcSel.innerHTML = `<option value="">-- Select AWC Name & Code --</option>`;
-      awcSel.disabled = true;
-      hideSelectedAwcBanner();
+      sSel.innerHTML = '<option value="">-- Select Sector --</option>';
+      aSel.innerHTML = '<option value="">-- Select AWC Name & Code --</option>';
+      aSel.disabled = true;
 
-      if (!proj) {
-        secSel.disabled = true;
+      if (!d || !p || !masterTree[d][p]) {
+        sSel.disabled = true;
         return;
       }
-
-      const sectors = [...new Set(
-        awcMasterList.filter(i => i.district === dist && i.project === proj).map(i => i.sector)
-      )].sort();
-
-      sectors.forEach(s => {
-        const opt = document.createElement("option");
-        opt.value = s;
-        opt.textContent = s;
-        secSel.appendChild(opt);
-      });
-      secSel.disabled = false;
+      const sectors = Object.keys(masterTree[d][p]).sort();
+      sectors.forEach(s => sSel.add(new Option(s, s)));
+      sSel.disabled = sectors.length === 0;
     }
 
     function onSectorChange() {
-      const dist = document.getElementById("districtSelect").value;
-      const proj = document.getElementById("projectSelect").value;
-      const sec = document.getElementById("sectorSelect").value;
-      const awcSel = document.getElementById("awcSelect");
+      const d = document.getElementById("districtSelect").value;
+      const p = document.getElementById("projectSelect").value;
+      const s = document.getElementById("sectorSelect").value;
+      const aSel = document.getElementById("awcSelect");
+      document.getElementById("selectedAwcBanner").classList.add("hidden");
 
-      awcSel.innerHTML = `<option value="">-- Select AWC Name & Code --</option>`;
-      hideSelectedAwcBanner();
-
-      if (!sec) {
-        awcSel.disabled = true;
+      aSel.innerHTML = '<option value="">-- Select AWC Name & Code --</option>';
+      if (!d || !p || !s || !masterTree[d][p][s]) {
+        aSel.disabled = true;
         return;
       }
-
-      const awcs = awcMasterList
-        .filter(i => i.district === dist && i.project === proj && i.sector === sec)
-        .sort((a, b) => a.awcName.localeCompare(b.awcName));
-
-      awcs.forEach(awc => {
-        const opt = document.createElement("option");
-        opt.value = awc.awcCode;
-        opt.textContent = `${awc.awcName} (${awc.awcCode})`;
-        awcSel.appendChild(opt);
+      const awcs = masterTree[d][p][s];
+      awcs.forEach(item => {
+        const label = `${item[0]} (${item[1]})`;
+        const opt = new Option(label, item[1]);
+        opt.dataset.awcName = item[0];
+        aSel.add(opt);
       });
-      awcSel.disabled = false;
+      aSel.disabled = awcs.length === 0;
     }
 
     function onAwcChange() {
-      const code = document.getElementById("awcSelect").value;
+      const d = document.getElementById("districtSelect").value;
+      const p = document.getElementById("projectSelect").value;
+      const s = document.getElementById("sectorSelect").value;
+      const aSel = document.getElementById("awcSelect");
+      const code = aSel.value;
+      const banner = document.getElementById("selectedAwcBanner");
+
       if (!code) {
-        hideSelectedAwcBanner();
+        banner.classList.add("hidden");
         return;
       }
-      const record = awcMasterList.find(i => i.awcCode === code);
-      if (record) showSelectedAwcBanner(record);
+      const name = aSel.options[aSel.selectedIndex].dataset.awcName || "";
+      document.getElementById("selectedAwcTitle").textContent = name;
+      document.getElementById("selectedAwcMeta").textContent = `${d} • ${p} • ${s}`;
+      document.getElementById("selectedAwcCodeBadge").textContent = `CODE: ${code}`;
+      banner.classList.remove("hidden");
     }
 
-    function populateQuickSearchDatalist() {
-      const datalist = document.getElementById("awcQuickDatalist");
-      datalist.innerHTML = "";
-      awcMasterList.slice(0, 3000).forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = `${item.awcName} | ${item.awcCode} (${item.district})`;
-        datalist.appendChild(opt);
-      });
-    }
-
-    function handleQuickSearchSelect(val) {
-      if (!val) return;
-      const match = awcMasterList.find(item =>
-        val.includes(item.awcCode) ||
-        `${item.awcName} | ${item.awcCode} (${item.district})`.toLowerCase() === val.toLowerCase()
-      );
-      if (match) {
-        document.getElementById("districtSelect").value = match.district;
-        onDistrictChange();
-        document.getElementById("projectSelect").value = match.project;
-        onProjectChange();
-        document.getElementById("sectorSelect").value = match.sector;
-        onSectorChange();
-        document.getElementById("awcSelect").value = match.awcCode;
-        showSelectedAwcBanner(match);
+    // Fast Live Search across all 35,781 AWCs
+    function handleQuickSearchInput(rawQuery) {
+      const box = document.getElementById("quickSearchResults");
+      const q = rawQuery.trim().toLowerCase();
+      if (q.length < 3) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
       }
+      const tokens = q.split(/\s+/);
+      const matches = [];
+      for (let i = 0; i < flatAwcIndex.length; i++) {
+        const item = flatAwcIndex[i];
+        let ok = true;
+        for (let t = 0; t < tokens.length; t++) {
+          if (!item.searchStr.includes(tokens[t])) { ok = false; break; }
+        }
+        if (ok) {
+          matches.push(item);
+          if (matches.length >= 25) break;
+        }
+      }
+
+      if (matches.length === 0) {
+        box.innerHTML = '<div class="px-3.5 py-2.5 text-xs text-slate-500">No matching AWC found. Try a different spelling or 11-digit AWC code.</div>';
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.innerHTML = matches.map((m, idx) => `
+        <button type="button" onclick="selectQuickMatch('${escapeAttr(m.d)}','${escapeAttr(m.p)}','${escapeAttr(m.s)}','${escapeAttr(m.c)}')"
+          class="w-full text-left px-3.5 py-2.5 hover:bg-tgEmerald-50 transition flex items-center justify-between gap-2 cursor-pointer">
+          <div>
+            <p class="text-xs font-bold text-slate-800">${escapeHtml(m.n)}</p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(m.d)} › ${escapeHtml(m.p)} › ${escapeHtml(m.s)}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[11px] font-bold text-tgEmerald-900 shrink-0">${escapeHtml(m.c)}</span>
+        </button>
+      `).join("");
+      box.classList.remove("hidden");
     }
 
-    function showSelectedAwcBanner(record) {
-      document.getElementById("selectedAwcTitle").textContent = record.awcName;
-      document.getElementById("selectedAwcMeta").textContent = `${record.district} District • ${record.project} Project • ${record.sector} Sector`;
-      document.getElementById("selectedAwcCodeBadge").textContent = `AWC CODE: ${record.awcCode}`;
-      document.getElementById("selectedAwcBanner").classList.remove("hidden");
+    function selectQuickMatch(d, p, s, code) {
+      document.getElementById("districtSelect").value = d;
+      onDistrictChange();
+      document.getElementById("projectSelect").value = p;
+      onProjectChange();
+      document.getElementById("sectorSelect").value = s;
+      onSectorChange();
+      document.getElementById("awcSelect").value = code;
+      onAwcChange();
+      document.getElementById("quickSearchResults").classList.add("hidden");
+      document.getElementById("quickAwcSearch").value = "";
+      showToast("AWC auto-selected from Master List", "success");
     }
 
-    function hideSelectedAwcBanner() {
-      document.getElementById("selectedAwcBanner").classList.add("hidden");
-    }
-
-    // ==================== CSV MASTER IMPORT ====================
     function toggleMasterCsvPanel() {
       document.getElementById("masterCsvPanel").classList.toggle("hidden");
+    }
+
+    function reloadServerMaster() {
+      loadOfficialMasterJson();
+      showToast("Reloaded official awc-master.json", "success");
     }
 
     function handleMasterCsvUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          const lines = e.target.result.split(/\r?\n/).filter(l => l.trim().length > 0);
-          const newMaster = [];
-          for (let i = 1; i < lines.length; i++) {
-            const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
-            if (cols.length >= 5 && cols[0] && cols[3]) {
-              newMaster.push({
-                district: cols[0],
-                project: cols[1] || "General Project",
-                sector: cols[2] || "General Sector",
-                awcName: cols[3],
-                awcCode: cols[4] || `3600000${i}`
-              });
-            }
-          }
-          if (newMaster.length === 0) {
-            showToast("Invalid CSV format. Columns required: District, Project, Sector, AWC Name, AWC Code.", "error");
-            return;
-          }
-          awcMasterList = newMaster;
-          try {
-            localStorage.setItem("tg_wcd_awc_master_v2", JSON.stringify(awcMasterList));
-          } catch (err) {}
-          populateDistrictDropdown();
-          populateQuickSearchDatalist();
-          populateFilterDistrictDropdown();
-          updateMasterStatsUI(true);
-          showToast(`Loaded ${newMaster.length} AWCs into Master List!`, "success");
-        } catch (err) {
-          showToast("Failed to read CSV file.", "error");
+      reader.onload = function(e) {
+        const lines = e.target.result.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) {
+          showToast("CSV file appears empty.", "error");
+          return;
         }
+        const headers = parseCsvLine(lines[0]).map(h => h.trim().toUpperCase());
+        const dIdx = headers.findIndex(h => h.includes("DISTRICT"));
+        const pIdx = headers.findIndex(h => h.includes("PROJECT"));
+        const sIdx = headers.findIndex(h => h.includes("SECTOR"));
+        const nIdx = headers.findIndex(h => h.includes("AWC NAME") || h === "AWC");
+        const cIdx = headers.findIndex(h => h.includes("AWC CODE") || h.includes("CODE"));
+
+        if (dIdx === -1 || pIdx === -1 || sIdx === -1 || nIdx === -1 || cIdx === -1) {
+          showToast("CSV must include DISTRICT, PROJECT, SECTOR, AWC NAME, AWC CODE columns.", "error");
+          return;
+        }
+
+        const newTree = {};
+        let count = 0;
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length <= Math.max(dIdx, pIdx, sIdx, nIdx, cIdx)) continue;
+          const d = cols[dIdx].trim();
+          const p = cols[pIdx].trim();
+          const s = cols[sIdx].trim();
+          const n = cols[nIdx].trim();
+          const c = cols[cIdx].trim();
+          if (!d || !p || !s || !n) continue;
+          newTree[d] = newTree[d] || {};
+          newTree[d][p] = newTree[d][p] || {};
+          newTree[d][p][s] = newTree[d][p][s] || [];
+          newTree[d][p][s].push([n, c]);
+          count++;
+        }
+        masterTree = newTree;
+        rebuildFlatIndex();
+        populateDistrictDropdowns();
+        const dCount = Object.keys(masterTree).length;
+        document.getElementById("masterStatusPillBtn").textContent = `${dCount} Districts • ${count.toLocaleString("en-IN")} AWCs`;
+        document.getElementById("masterStatsLabel").textContent = `${dCount} Districts, ${count.toLocaleString("en-IN")} AWCs imported from CSV`;
+        showToast(`Loaded ${count.toLocaleString("en-IN")} AWCs from CSV`, "success");
       };
       reader.readAsText(file);
     }
 
-    function downloadSampleMasterCsv() {
-      const csv = [
-        "District,Project,Sector,AWC Name,AWC Code",
-        "Hyderabad,Hyderabad Urban-I,Ameerpet,Ameerpet-01 (Balkampet),36536010101",
-        "Siddipet,Siddipet,Gajwel,Gajwel-01,36564010101",
-        "Warangal,Warangal Urban,Fort Warangal,Kareemabad-01,36541010101"
-      ].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Telangana_AWC_Master_Template.csv";
-      a.click();
-      URL.revokeObjectURL(url);
+    function parseCsvLine(text) {
+      const result = [];
+      let cur = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '"') {
+          if (inQuotes && text[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur); cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur);
+      return result;
     }
 
-    function resetMasterData() {
-      localStorage.removeItem("tg_wcd_awc_master_v2");
-      awcMasterList = [...DEFAULT_TELANGANA_AWC_MASTER];
-      populateDistrictDropdown();
-      populateQuickSearchDatalist();
-      populateFilterDistrictDropdown();
-      updateMasterStatsUI(false);
-      showToast("Reset to built-in 33-district Telangana AWC Master.", "info");
-    }
-
-    // ==================== NARRATIVE COUNTER & IMAGE COMPRESSION ====================
     function updateBriefCounter() {
-      const text = document.getElementById("explainInBrief").value;
-      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-      document.getElementById("wordCharCounter").textContent = `${words} words • ${text.length} / 2500 chars`;
+      const val = document.getElementById("explainInBrief").value;
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById("wordCharCounter").textContent = `${words} words • ${val.length} / 2500 chars`;
     }
 
-    function handleDragOver(e) {
-      e.preventDefault();
-      document.getElementById("imageDropzone").classList.add("border-tgEmerald-700", "bg-tgEmerald-100/70");
-    }
-
-    function handleDragLeave(e) {
-      e.preventDefault();
-      document.getElementById("imageDropzone").classList.remove("border-tgEmerald-700", "bg-tgEmerald-100/70");
-    }
-
+    // Photo Handling & Compression
+    function handleDragOver(e) { e.preventDefault(); e.currentTarget.classList.add("border-tgEmerald-700", "bg-tgEmerald-100/70"); }
+    function handleDragLeave(e) { e.currentTarget.classList.remove("border-tgEmerald-700", "bg-tgEmerald-100/70"); }
     function handleImageDrop(e) {
       e.preventDefault();
-      document.getElementById("imageDropzone").classList.remove("border-tgEmerald-700", "bg-tgEmerald-100/70");
-      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        handleImageFiles(e.dataTransfer.files);
-      }
+      e.currentTarget.classList.remove("border-tgEmerald-700", "bg-tgEmerald-100/70");
+      if (e.dataTransfer.files) handleImageFiles(e.dataTransfer.files);
     }
 
-    function handleImageFiles(fileList) {
+    async function handleImageFiles(fileList) {
       const files = Array.from(fileList);
-      if (uploadedImages.length + files.length > 4) {
-        showToast("Maximum 4 photographs allowed per submission.", "error");
-        return;
-      }
-      files.forEach(file => {
-        if (!file.type.startsWith("image/")) {
-          showToast(`Skipped "${file.name}" — only image files allowed.`, "error");
-          return;
+      for (const file of files) {
+        if (uploadedPhotos.length >= 4) {
+          showToast("Maximum 4 photos allowed per story.", "error");
+          break;
         }
-        compressImage(file);
-      });
+        if (!file.type.startsWith("image/")) continue;
+        const compressed = await compressImage(file, 1024, 0.78);
+        uploadedPhotos.push({ name: file.name, mimeType: "image/jpeg", base64: compressed });
+      }
       document.getElementById("imageUploadInput").value = "";
+      renderPhotoPreviews();
     }
 
-    function compressImage(file) {
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 1024;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > MAX_WIDTH) {
-            height = Math.round((height * MAX_WIDTH) / width);
-            width = MAX_WIDTH;
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-
-          // JPEG 0.78 quality keeps base64 payload lightweight for Google Apps Script
-          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          uploadedImages.push({
-            name: file.name,
-            base64: compressedDataUrl,
-            mimeType: "image/jpeg"
-          });
-          renderImagePreviews();
+    function compressImage(file, maxDim, quality) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderImagePreviews() {
-      const grid = document.getElementById("imagePreviewGrid");
-      document.getElementById("photoCountLabel").textContent = `${uploadedImages.length} / 4 Photos`;
-      grid.innerHTML = "";
-
-      uploadedImages.forEach((imgObj, idx) => {
-        const card = document.createElement("div");
-        card.className = "relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video shadow-xs";
-        card.innerHTML = `
-          <img src="${imgObj.base64}" alt="Photo ${idx + 1}" class="w-full h-full object-cover" />
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2 flex items-center justify-between">
-            <span class="text-[11px] text-white font-medium truncate pr-2">${escapeHtml(imgObj.name)}</span>
-            <button type="button" onclick="removeUploadedImage(${idx})" title="Remove Photo"
-              class="w-6 h-6 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs flex items-center justify-center shrink-0 cursor-pointer">
-              <i class="fa-solid fa-trash-can"></i>
-            </button>
-          </div>
-        `;
-        grid.appendChild(card);
+        reader.readAsDataURL(file);
       });
     }
 
-    function removeUploadedImage(idx) {
-      uploadedImages.splice(idx, 1);
-      renderImagePreviews();
+    function renderPhotoPreviews() {
+      const grid = document.getElementById("imagePreviewGrid");
+      document.getElementById("photoCountLabel").textContent = `${uploadedPhotos.length} / 4 Photos`;
+      grid.innerHTML = uploadedPhotos.map((p, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video group">
+          <img src="${p.base64}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removePhoto(${idx})"
+            class="absolute top-1.5 right-1.5 w-7 h-7 rounded-lg bg-red-600 text-white text-xs flex items-center justify-center shadow cursor-pointer">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join("");
     }
 
-    // ==================== SUBMIT STORY (LOCAL BACKUP + GOOGLE SHEETS POST) ====================
+    function removePhoto(idx) {
+      uploadedPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    // Form Submission
     async function handleFormSubmit(e) {
       e.preventDefault();
-
       const district = document.getElementById("districtSelect").value;
       const project = document.getElementById("projectSelect").value;
       const sector = document.getElementById("sectorSelect").value;
-      const awcCode = document.getElementById("awcSelect").value;
+      const awcSel = document.getElementById("awcSelect");
+      const awcCode = awcSel.value;
+      const awcName = awcSel.selectedIndex > 0 ? (awcSel.options[awcSel.selectedIndex].dataset.awcName || "") : "";
       const theme = document.getElementById("storyTheme").value;
       const title = document.getElementById("storyTitle").value.trim();
       const narrative = document.getElementById("explainInBrief").value.trim();
@@ -1186,479 +919,261 @@
       const phone = document.getElementById("reporterPhone").value.trim();
 
       if (!district || !project || !sector || !awcCode) {
-        showToast("Please select District, ICDS Project, Sector, and AWC from the Master List.", "error");
+        showToast("Please select District, Project, Sector, and Anganwadi Centre.", "error");
         return;
       }
-      if (!theme) {
-        showToast("Please select a Theme Category.", "error");
+      if (!theme || !title || !narrative) {
+        showToast("Please complete Theme, Story Title, and Explain in Brief.", "error");
         return;
       }
-      if (!title) {
-        showToast("Please enter a Success Story Title / Headline.", "error");
-        return;
-      }
-      if (narrative.length < 20) {
-        showToast("Please enter at least 20 characters in the 'Explain in Brief' box.", "error");
-        return;
-      }
-      if (!submittedBy || !/^\d{10}$/.test(phone)) {
+      if (!submittedBy || !/^[0-9]{10}$/.test(phone)) {
         showToast("Please enter Reporter Name and a valid 10-digit Mobile Number.", "error");
         return;
       }
 
-      const awcRecord = awcMasterList.find(i => i.awcCode === awcCode) || { awcName: awcCode };
-      const submissionId = `TG-WCD-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
-      const timestamp = new Date().toISOString();
+      const btn = document.getElementById("submitBtn");
+      const icon = document.getElementById("submitBtnIcon");
+      const btnText = document.getElementById("submitBtnText");
+      btn.disabled = true;
+      icon.className = "fa-solid fa-spinner fa-spin";
+      btnText.textContent = "Syncing to Cloud Sheet...";
 
-      // Payload structured to match Code.gs doPost expectations cleanly
+      const subId = "TG-" + Date.now().toString().slice(-6);
       const payload = {
-        submissionId,
-        timestamp,
-        district,
-        project,
-        sector,
-        awcName: awcRecord.awcName,
-        awcCode,
-        theme,
-        title,
-        narrative,
-        submittedBy,
-        designation,
-        phone,
-        photos: uploadedImages.map(u => ({
-          base64: u.base64,
-          mimeType: u.mimeType
-        }))
+        submissionId: subId,
+        district, project, sector, awcName, awcCode,
+        theme, title, narrative, submittedBy, designation, phone,
+        photos: uploadedPhotos
       };
 
-      // Set Loading State
-      const submitBtn = document.getElementById("submitBtn");
-      const submitBtnIcon = document.getElementById("submitBtnIcon");
-      const submitBtnText = document.getElementById("submitBtnText");
-      submitBtn.disabled = true;
-      submitBtnIcon.className = "fa-solid fa-spinner fa-spin";
-      submitBtnText.textContent = "Uploading story & photos to State WCD Sheet...";
-
-      // 1. Save local backup copy
-      saveStoryToLocalBackup(payload);
-
-      // 2. POST to Google Apps Script Web App URL
-      const webAppUrl = getActiveWebAppUrl();
+      const webAppUrl = getWebAppUrl();
       let cloudSynced = false;
 
-      if (webAppUrl) {
+      if (webAppUrl && webAppUrl.startsWith("https://script.google.com/")) {
         try {
-          const response = await fetch(webAppUrl, {
+          await fetch(webAppUrl, {
             method: "POST",
-            headers: {
-              "Content-Type": "text/plain;charset=utf-8"
-            },
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
-
-          const result = await response.json();
-          if (result && result.status === "success") {
-            cloudSynced = true;
-          } else {
-            throw new Error(result.message || "Unknown server error");
-          }
+          cloudSynced = true;
         } catch (err) {
           console.error("Cloud sync error:", err);
-          showToast("Saved locally on device, but Cloud Sheet sync failed. Please check internet or Web App URL.", "error");
         }
       }
 
-      // Restore Button State
-      submitBtn.disabled = false;
-      submitBtnIcon.className = "fa-solid fa-paper-plane";
-      submitBtnText.textContent = "Submit AWC Success Story";
+      // Save local record
+      const localList = JSON.parse(localStorage.getItem(STORAGE_KEY_STORIES) || "[]");
+      localList.unshift({
+        timestamp: new Date().toLocaleString("en-IN"),
+        district, project, sector, awcName, awcCode,
+        theme, title, narrative, submittedBy, designation, phone,
+        photoLinks: uploadedPhotos.length ? `${uploadedPhotos.length} photo(s) uploaded` : ""
+      });
+      localStorage.setItem(STORAGE_KEY_STORIES, JSON.stringify(localList.slice(0, 100)));
+      if (!isCloudView) {
+        currentStories = localList;
+        updateStoryBadge();
+      }
 
-      // Show Receipt Banner
-      const receiptBanner = document.getElementById("submissionReceiptBanner");
-      document.getElementById("receiptSubmissionId").textContent = submissionId;
+      btn.disabled = false;
+      icon.className = "fa-solid fa-paper-plane";
+      btnText.textContent = "Submit AWC Success Story";
+
+      document.getElementById("receiptSubmissionId").textContent = subId;
       document.getElementById("receiptMessageText").textContent = cloudSynced
-        ? `Synced directly to State WCD Google Sheet & Google Drive (${payload.photos.length} photo(s) uploaded) for ${payload.awcName}.`
-        : `Saved in local browser storage for ${payload.awcName}.`;
-      receiptBanner.classList.remove("hidden");
-      receiptBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+        ? `Synced to Telangana WCD Master Google Sheet (${awcName} - ${district}).`
+        : `Saved on device (${awcName} - ${district}).`;
+      document.getElementById("submissionReceiptBanner").classList.remove("hidden");
+      document.getElementById("submissionReceiptBanner").scrollIntoView({ behavior: "smooth", block: "center" });
 
-      showToast(
-        cloudSynced
-          ? `Synced to State WCD Sheet! ID: ${submissionId}`
-          : `Saved locally! ID: ${submissionId}`,
-        "success"
-      );
-
-      resetForm(false);
-      if (!isShowingCloudRows) {
-        loadLocalStories();
-        renderStoriesGallery();
-      }
+      showToast(cloudSynced ? "Success story synced to Google Sheet!" : "Saved locally on device.", "success");
+      resetForm(true);
     }
 
-    function saveStoryToLocalBackup(payload) {
-      try {
-        const existing = JSON.parse(localStorage.getItem("tg_wcd_local_stories_v2") || "[]");
-        existing.unshift({
-          ...payload,
-          photoCount: payload.photos.length,
-          photoLinks: payload.photos.map(p => p.base64)
-        });
-        localStorage.setItem("tg_wcd_local_stories_v2", JSON.stringify(existing));
-      } catch (err) {
-        console.warn("LocalStorage quota reached for heavy images.");
-      }
-    }
-
-    function resetForm(notify = true) {
+    function resetForm(keepBanner = false) {
       document.getElementById("successStoryForm").reset();
       document.getElementById("projectSelect").disabled = true;
       document.getElementById("sectorSelect").disabled = true;
       document.getElementById("awcSelect").disabled = true;
-      hideSelectedAwcBanner();
-      uploadedImages = [];
-      renderImagePreviews();
+      document.getElementById("selectedAwcBanner").classList.add("hidden");
+      uploadedPhotos = [];
+      renderPhotoPreviews();
       updateBriefCounter();
-      if (notify) showToast("Form cleared.", "info");
+      if (!keepBanner) document.getElementById("submissionReceiptBanner").classList.add("hidden");
     }
 
-    // ==================== SUBMITTED STORIES TAB & CLOUD FETCH ====================
-    function loadLocalStories() {
-      isShowingCloudRows = false;
-      document.getElementById("dataSourceBadge").textContent = "Local Device Records";
-      document.getElementById("dataSourceBadge").className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200";
-      try {
-        displayedStories = JSON.parse(localStorage.getItem("tg_wcd_local_stories_v2") || "[]");
-      } catch (e) {
-        displayedStories = [];
+    // Tabs & Gallery
+    function switchTab(tab) {
+      const vSub = document.getElementById("viewSubmit");
+      const vGal = document.getElementById("viewGallery");
+      const bSub = document.getElementById("tabSubmitBtn");
+      const bGal = document.getElementById("tabGalleryBtn");
+
+      if (tab === "submit") {
+        vSub.classList.remove("hidden");
+        vGal.classList.add("hidden");
+        bSub.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-tgEmerald-700 text-white shadow-xs cursor-pointer";
+        bGal.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-700 hover:text-deepTeal-900 hover:bg-white/80 cursor-pointer";
+      } else {
+        vSub.classList.add("hidden");
+        vGal.classList.remove("hidden");
+        bGal.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-tgEmerald-700 text-white shadow-xs cursor-pointer";
+        bSub.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-700 hover:text-deepTeal-900 hover:bg-white/80 cursor-pointer";
+        renderStoriesGallery();
       }
-      document.getElementById("storyCountBadge").textContent = displayedStories.length;
     }
 
     async function fetchCloudSheetRows() {
-      const webAppUrl = getActiveWebAppUrl();
-      if (!webAppUrl) {
-        showToast("Please configure your Google Apps Script Web App URL first.", "error");
-        openCloudConfigModal();
+      const url = getWebAppUrl();
+      if (!url || !url.startsWith("https://script.google.com/")) {
+        showToast("Configure your Google Apps Script URL first.", "error");
         return;
       }
-
       const icon = document.getElementById("fetchCloudIcon");
       icon.className = "fa-solid fa-spinner fa-spin text-amber-300";
-
       try {
-        const response = await fetch(webAppUrl);
-        const result = await response.json();
-
-        // Normalize response whether Code.gs returns { status: "success", stories: [...] } or { status: "success", rows: [...] }
-        const rawList = Array.isArray(result.stories) ? result.stories : (Array.isArray(result.rows) ? result.rows : null);
-
-        if (result && result.status === "success" && rawList) {
-          isShowingCloudRows = true;
-          displayedStories = rawList.map((item, idx) => {
-            const links = Array.isArray(item.photoLinks)
-              ? item.photoLinks
-              : String(item.photoLinks || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-
-            return {
-              submissionId: item.submissionId || `SHEET-ROW-${rawList.length - idx}`,
-              timestamp: item.timestamp || new Date().toISOString(),
-              district: String(item.district || ""),
-              project: String(item.project || ""),
-              sector: String(item.sector || ""),
-              awcName: String(item.awcName || ""),
-              awcCode: String(item.awcCode || "").replace(/^'/, ""),
-              theme: String(item.theme || ""),
-              title: String(item.title || ""),
-              narrative: String(item.narrative || ""),
-              submittedBy: String(item.submittedBy || item.reporterName || ""),
-              designation: String(item.designation || ""),
-              phone: String(item.phone || "").replace(/^'/, ""),
-              photoCount: links.length,
-              photoLinks: links
-            };
-          });
-
-          document.getElementById("storyCountBadge").textContent = displayedStories.length;
-          document.getElementById("dataSourceBadge").textContent = `Live State Google Sheet (${displayedStories.length} Rows)`;
-          document.getElementById("dataSourceBadge").className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-tgEmerald-100 text-tgEmerald-900 border border-tgEmerald-300";
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.stories)) {
+          currentStories = json.stories;
+          isCloudView = true;
+          document.getElementById("dataSourceBadge").textContent = `Live Google Sheet (${currentStories.length} rows)`;
+          document.getElementById("dataSourceBadge").className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+          updateStoryBadge();
           renderStoriesGallery();
-          showToast(`Fetched ${displayedStories.length} live entries from State WCD Google Sheet!`, "success");
+          showToast(`Fetched ${currentStories.length} live stories from Google Sheet.`, "success");
         } else {
-          throw new Error("Invalid response from sheet");
+          showToast("Could not read rows from sheet.", "error");
         }
       } catch (err) {
-        showToast("Failed to fetch Cloud Sheet rows. Ensure doGet is deployed with 'Anyone' access.", "error");
+        showToast("Error fetching cloud rows. Check Web App access permissions.", "error");
       } finally {
         icon.className = "fa-solid fa-cloud-arrow-down text-amber-300";
       }
     }
 
-    function switchTab(tab) {
-      const viewSubmit = document.getElementById("viewSubmit");
-      const viewGallery = document.getElementById("viewGallery");
-      const tabSubmitBtn = document.getElementById("tabSubmitBtn");
-      const tabGalleryBtn = document.getElementById("tabGalleryBtn");
-
-      if (tab === "submit") {
-        viewSubmit.classList.remove("hidden");
-        viewGallery.classList.add("hidden");
-        tabSubmitBtn.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-tgEmerald-700 text-white shadow-xs cursor-pointer";
-        tabGalleryBtn.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-700 hover:text-deepTeal-900 hover:bg-white/80 cursor-pointer";
-      } else {
-        viewSubmit.classList.add("hidden");
-        viewGallery.classList.remove("hidden");
-        tabGalleryBtn.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all bg-tgEmerald-700 text-white shadow-xs cursor-pointer";
-        tabSubmitBtn.className = "flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-700 hover:text-deepTeal-900 hover:bg-white/80 cursor-pointer";
-        if (!isShowingCloudRows && getActiveWebAppUrl()) {
-          fetchCloudSheetRows();
-        } else {
-          renderStoriesGallery();
-        }
-      }
-    }
-
-    function populateFilterDistrictDropdown() {
-      const sel = document.getElementById("filterDistrict");
-      const districts = [...new Set(awcMasterList.map(i => i.district))].sort();
-      sel.innerHTML = `<option value="">All Telangana Districts (${districts.length})</option>`;
-      districts.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = d;
-        sel.appendChild(opt);
-      });
+    function updateStoryBadge() {
+      document.getElementById("storyCountBadge").textContent = currentStories.length;
     }
 
     function renderStoriesGallery() {
+      const distF = document.getElementById("filterDistrict").value;
+      const themeF = document.getElementById("filterTheme").value;
+      const kwF = document.getElementById("filterKeyword").value.trim().toLowerCase();
+
+      const filtered = currentStories.filter(s => {
+        if (distF && s.district !== distF) return false;
+        if (themeF && s.theme !== themeF) return false;
+        if (kwF) {
+          const hay = `${s.awcName} ${s.awcCode} ${s.title} ${s.narrative} ${s.district} ${s.project}`.toLowerCase();
+          if (!hay.includes(kwF)) return false;
+        }
+        return true;
+      });
+
       const grid = document.getElementById("storiesGrid");
-      const fDist = document.getElementById("filterDistrict").value;
-      const fTheme = document.getElementById("filterTheme").value;
-      const fSearch = document.getElementById("filterSearch").value.trim().toLowerCase();
-
-      const filtered = displayedStories.filter(s => {
-        if (fDist && s.district !== fDist) return false;
-        if (fTheme && s.theme !== fTheme) return false;
-        if (fSearch) {
-          const hay = `${s.title} ${s.awcName} ${s.awcCode} ${s.district} ${s.submittedBy} ${s.narrative}`.toLowerCase();
-          if (!hay.includes(fSearch)) return false;
-        }
-        return true;
-      });
-
+      const empty = document.getElementById("emptyGalleryState");
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-xl">
-              <i class="fa-solid fa-folder-open"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-800">No Success Stories to Display</h3>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-              Submit a new story in the <strong>Submit Story</strong> tab, or click <strong>Fetch Cloud Sheet Rows</strong> to load statewide submissions from Google Sheets.
-            </p>
-          </div>
-        `;
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
         return;
       }
-
-      grid.innerHTML = "";
-      filtered.forEach((story, index) => {
-        const links = Array.isArray(story.photoLinks) ? story.photoLinks : [];
-        const firstDataUrl = links.find(l => String(l).startsWith("data:image/"));
-        const photoCount = story.photoCount || links.length;
-
-        const headerVisual = firstDataUrl
-          ? `<div class="relative h-48 bg-slate-900 overflow-hidden">
-               <img src="${firstDataUrl}" alt="${escapeHtml(story.title)}" class="w-full h-full object-cover" />
-               ${photoCount > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-black/75 text-white text-xs font-semibold"><i class="fa-solid fa-images mr-1"></i>+${photoCount - 1} more</span>` : ""}
-             </div>`
-          : `<div class="h-24 bg-gradient-to-r from-deepTeal-900 via-tgEmerald-800 to-tgEmerald-700 px-5 flex items-center justify-between text-white">
-               <div>
-                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-200 block">${escapeHtml(story.district)} District</span>
-                 <span class="text-[11px] text-amber-300 font-semibold">${photoCount > 0 ? `${photoCount} Photo(s) Saved in Google Drive` : "No Photos Attached"}</span>
-               </div>
-               <span class="font-mono text-xs bg-white/15 px-2.5 py-1 rounded-lg">${escapeHtml(story.awcCode)}</span>
-             </div>`;
-
-        const card = document.createElement("article");
-        card.className = "bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition overflow-hidden flex flex-col";
-        card.innerHTML = `
-          ${headerVisual}
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(s => {
+        const links = (s.photoLinks || "").toString().split(/\n/).filter(l => l.startsWith("http"));
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between space-y-4">
             <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tgEmerald-50 text-tgEmerald-800 border border-tgEmerald-200">
-                  ${escapeHtml(story.theme)}
-                </span>
-                <span class="text-[11px] font-mono text-slate-400">
-                  ${escapeHtml(story.submissionId)}
-                </span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-tgEmerald-50 text-tgEmerald-800 border border-tgEmerald-200">${escapeHtml(s.theme || "Best Practice")}</span>
+                <span class="font-mono text-[11px] font-bold text-slate-500">${escapeHtml(s.awcCode || "")}</span>
               </div>
-
-              <h3 class="text-base font-bold text-deepTeal-950 leading-snug line-clamp-2">
-                ${escapeHtml(story.title)}
-              </h3>
-
-              <div class="text-xs font-semibold text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-                <i class="fa-solid fa-location-dot text-tgEmerald-700 mr-1"></i>
-                ${escapeHtml(story.awcName)} <span class="text-slate-400 font-mono">(${escapeHtml(story.awcCode)})</span> • ${escapeHtml(story.district)}
-              </div>
-
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                ${escapeHtml(story.narrative)}
+              <h3 class="text-base font-bold text-deepTeal-950 leading-snug">${escapeHtml(s.title || "")}</h3>
+              <p class="text-xs font-semibold text-tgEmerald-800">
+                ${escapeHtml(s.awcName || "")} • ${escapeHtml(s.district || "")} (${escapeHtml(s.project || "")})
               </p>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-4">${escapeHtml(s.narrative || "")}</p>
             </div>
-
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <div class="text-xs text-slate-500 truncate">
-                By <strong class="text-slate-700">${escapeHtml(story.submittedBy)}</strong> (${escapeHtml(story.designation)})
-              </div>
-              <button type="button" onclick="openStoryModal(${index})"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-deepTeal-900 hover:bg-tgEmerald-700 text-white text-xs font-semibold transition shrink-0 cursor-pointer">
-                <span>View Details</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span>By <strong>${escapeHtml(s.submittedBy || "")}</strong> (${escapeHtml(s.designation || "")})</span>
+              ${links.length ? `<a href="${escapeAttr(links[0])}" target="_blank" rel="noopener" class="text-tgEmerald-700 font-bold hover:underline"><i class="fa-solid fa-image mr-1"></i>${links.length} Photo(s)</a>` : ""}
             </div>
-          </div>
+          </article>
         `;
-        grid.appendChild(card);
-      });
+      }).join("");
     }
 
-    function openStoryModal(filteredIndex) {
-      const fDist = document.getElementById("filterDistrict").value;
-      const fTheme = document.getElementById("filterTheme").value;
-      const fSearch = document.getElementById("filterSearch").value.trim().toLowerCase();
-
-      const filtered = displayedStories.filter(s => {
-        if (fDist && s.district !== fDist) return false;
-        if (fTheme && s.theme !== fTheme) return false;
-        if (fSearch) {
-          const hay = `${s.title} ${s.awcName} ${s.awcCode} ${s.district} ${s.submittedBy} ${s.narrative}`.toLowerCase();
-          if (!hay.includes(fSearch)) return false;
-        }
-        return true;
-      });
-
-      const story = filtered[filteredIndex];
-      if (!story) return;
-
-      document.getElementById("modalThemeBadge").textContent = story.theme;
-      document.getElementById("modalStoryTitle").textContent = story.title;
-      document.getElementById("modalAwcInfo").textContent = `${story.awcName} (${story.awcCode})`;
-      document.getElementById("modalLocationInfo").textContent = `${story.district} / ${story.project} / ${story.sector}`;
-      document.getElementById("modalReporterInfo").textContent = `${story.submittedBy} • ${story.designation} (${story.phone})`;
-      document.getElementById("modalIdInfo").textContent = `${story.submissionId} • ${new Date(story.timestamp).toLocaleString()}`;
-      document.getElementById("modalStoryBody").textContent = story.narrative;
-
-      const photosSec = document.getElementById("modalPhotosSection");
-      const photosGrid = document.getElementById("modalPhotosGrid");
-      const links = Array.isArray(story.photoLinks) ? story.photoLinks : [];
-
-      if (links.length > 0) {
-        photosSec.classList.remove("hidden");
-        photosGrid.innerHTML = links.map((link, i) => {
-          if (String(link).startsWith("data:image/")) {
-            return `
-              <div class="rounded-xl overflow-hidden border border-slate-200 aspect-video bg-slate-100">
-                <img src="${link}" alt="Photo ${i + 1}" class="w-full h-full object-cover" />
-              </div>`;
-          }
-          return `
-            <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-between p-3.5 rounded-xl border border-tgEmerald-200 bg-tgEmerald-50 hover:bg-tgEmerald-100 text-tgEmerald-900 text-xs font-semibold transition">
-              <span><i class="fa-brands fa-google-drive text-tgEmerald-700 mr-2"></i>Open Field Photo #${i + 1} in Drive</span>
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>`;
-        }).join("");
-      } else {
-        photosSec.classList.add("hidden");
-        photosGrid.innerHTML = "";
-      }
-
-      document.getElementById("storyDetailModal").classList.remove("hidden");
-    }
-
-    function closeStoryModal() {
-      document.getElementById("storyDetailModal").classList.add("hidden");
-    }
-
-    // ==================== EXPORT CSV REPORT ====================
     function exportStoriesToCsv() {
-      if (displayedStories.length === 0) {
-        showToast("No stories available to export.", "error");
+      if (!currentStories.length) {
+        showToast("No stories to export.", "error");
         return;
       }
-
-      const headers = [
-        "Submission ID", "Timestamp", "District", "ICDS Project", "Sector",
-        "AWC Name", "AWC Code", "Theme Category", "Story Title",
-        "Explain in Brief", "Submitted By", "Designation", "Mobile",
-        "Photo Count", "Drive Photo Links"
-      ];
-
-      const esc = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
-
-      const rows = displayedStories.map(s => {
-        const driveLinks = (Array.isArray(s.photoLinks) ? s.photoLinks : [])
-          .filter(l => !String(l).startsWith("data:"))
-          .join(" | ");
-        return [
-          s.submissionId, s.timestamp, s.district, s.project, s.sector,
-          s.awcName, s.awcCode, s.theme, s.title, s.narrative,
-          s.submittedBy, s.designation, s.phone,
-          s.photoCount || (s.photoLinks ? s.photoLinks.length : 0),
-          driveLinks
-        ].map(esc).join(",");
+      const headers = ["Timestamp","District","ICDS Project","Sector","AWC Name","AWC Code","Theme","Title","Explain in Brief","Submitted By","Designation","Phone","Photo Links"];
+      const rows = [headers.join(",")];
+      currentStories.forEach(s => {
+        const vals = [s.timestamp, s.district, s.project, s.sector, s.awcName, s.awcCode, s.theme, s.title, s.narrative, s.submittedBy, s.designation, s.phone, s.photoLinks]
+          .map(v => `"${String(v || "").replace(/"/g, '""')}"`);
+        rows.push(vals.join(","));
       });
-
-      const csv = [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `Telangana_WCD_AWC_Success_Stories_${new Date().toISOString().split("T")[0]}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = `Telangana_AWC_Success_Stories_${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
-      URL.revokeObjectURL(url);
-      showToast("Consolidated CSV report downloaded!", "success");
     }
 
-    // ==================== HELPERS ====================
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    // Cloud Config Modal
+    function openCloudConfigModal() {
+      document.getElementById("webAppUrlInput").value = getWebAppUrl();
+      document.getElementById("cloudConfigModal").classList.remove("hidden");
+    }
+    function closeCloudConfigModal() { document.getElementById("cloudConfigModal").classList.add("hidden"); }
+    function saveCloudConfig() {
+      const val = document.getElementById("webAppUrlInput").value.trim();
+      if (!val.startsWith("https://script.google.com/")) {
+        showToast("Please enter a valid Google Apps Script /exec URL.", "error");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_URL, val);
+      updateCloudStatusUI();
+      closeCloudConfigModal();
+      showToast("Cloud Sync URL updated.", "success");
+    }
+    function resetDefaultWebAppUrl() {
+      localStorage.removeItem(STORAGE_KEY_URL);
+      document.getElementById("webAppUrlInput").value = DEFAULT_WEB_APP_URL;
+      updateCloudStatusUI();
+      showToast("Reset to official WCD Web App URL.", "success");
     }
 
-    function showToast(message, type = "info") {
+    function showToast(msg, type = "success") {
       const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const colors = {
-        success: "bg-tgEmerald-800 border-tgEmerald-600 text-white",
-        error: "bg-red-700 border-red-500 text-white",
-        info: "bg-deepTeal-900 border-deepTeal-700 text-white"
-      };
-      const icons = {
-        success: "fa-circle-check text-amber-300",
-        error: "fa-circle-exclamation text-amber-300",
-        info: "fa-circle-info text-emerald-300"
-      };
-
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all ${colors[type] || colors.info}`;
-      toast.innerHTML = `
-        <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
-        <span class="flex-1">${escapeHtml(message)}</span>
-      `;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        setTimeout(() => toast.remove(), 300);
-      }, 4200);
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-red-900 text-white border-red-700"
+        : "bg-deepTeal-950 text-white border-emerald-500";
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2.5 ${colors}`;
+      el.innerHTML = `<i class="fa-solid ${type === "error" ? "fa-circle-exclamation text-red-300" : "fa-circle-check text-emerald-400"}"></i><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
     }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function escapeAttr(str) {
+      return String(str).replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+    }
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCloudStatusUI();
+      currentStories = JSON.parse(localStorage.getItem(STORAGE_KEY_STORIES) || "[]");
+      updateStoryBadge();
+      loadOfficialMasterJson();
+    });
   </script>
 </body>
 </html>
